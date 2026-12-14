@@ -1,0 +1,30 @@
+services:
+  frontend:
+    image: foodexpress-frontend:latest
+    container_name: foodexpress-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+
+  backend:
+    image: foodexpress-backend:latest
+    container_name: foodexpress-backend
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: "5000"
+      MONGO_URI: mongodb://mongodb:27017/foodexpress
+      JWT_SECRET: kTpUu7Vcxyw3RWtGZy5UppCvm5IrMarhS13MNkSu+ec=
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:7
+    container_name: foodexpress-mongodb
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
+
